@@ -2228,7 +2228,7 @@ async function renderFeed(pts){
       const {data,error}=await getSB().from('followers').select('following_id').eq('follower_id',uid);if(error)throw error;
       const ids=new Set(data.map(r=>r.following_id));social=social.filter(p=>ids.has(p.userId));products=products.filter(p=>ids.has(p.sid));
     }else if(homeTab===2){
-      const {data,error}=await getSB().from('trending_products').select('product_id,units').order('units',{ascending:false}).limit(30);if(error)throw error;
+      const {data,error}=await getSB().from('trending_product_rank').select('product_id,rank').order('rank',{ascending:true}).limit(30);if(error)throw error;
       social=[];products=data.map(r=>products.find(p=>p.id===r.product_id)).filter(Boolean);
     }
     if(version!==feedVersion)return;
